@@ -92,6 +92,28 @@ public class BirthdayDAO {
 		return (int) ChronoUnit.DAYS.between(today, next);
 	}
 
+	public boolean hasBirthdayToday(ObjectId sectionId) {
+		LocalDate today = LocalDate.now(ZoneId.of("Europe/Lisbon"));
+		MonthDay todayMonthDay = MonthDay.from(today);
+		boolean leapYear = Year.isLeap(today.getYear());
+
+		for (Document doc : collection.find(eq(BirthdayFields.SECTION, sectionId))) {
+			Birthday birthday = createFromDocument(doc);
+			MonthDay md = birthday.getMonthDay();
+			if (md == null) continue;
+
+			MonthDay effective = (md.getMonthValue() == 2 && md.getDayOfMonth() == 29 && !leapYear)
+					? MonthDay.of(2, 28)
+					: md;
+
+			if (effective.equals(todayMonthDay)) {
+				return true;
+			}
+		}
+
+		return false;
+	}
+
 	private LocalDate nextOccurrence(MonthDay md, int year) {
 		if (md.getMonthValue() == 2 && md.getDayOfMonth() == 29 && !Year.isLeap(year)) {
 			return LocalDate.of(year, 2, 28);
@@ -147,5 +169,4 @@ public class BirthdayDAO {
 	    // Return the updated task
 	    return findById(birthday.getId());
 	}
-
 }

@@ -711,3 +711,39 @@
 	0%   { transform: translateY(-10px) rotate(0deg); opacity: 1; }
 	100% { transform: translateY(160px) rotate(720deg); opacity: 0.2; }
 }
+
+
+
+
+
+/* Birthday section glow in sidebar */
+.menu-item.birthday-glow {
+	position: relative;
+	border: 1.5px solid #ffd700 !important;
+	animation: section-birthday-glow 2.5s ease-in-out infinite alternate;
+}
+
+.menu-item.birthday-glow.selected,
+.menu-item.birthday-glow.selected:hover {
+	border: 1.5px solid #ffe45c !important;
+}
+
+@keyframes section-birthday-glow {
+	from {
+		box-shadow:
+				0 0 3px rgba(255, 215, 0, 0.35),
+				0 0 6px rgba(255, 215, 0, 0.18),
+				inset 0 0 4px rgba(255, 215, 0, 0.10);
+	}
+	to {
+		box-shadow:
+				0 0 7px rgba(255, 215, 0, 0.60),
+				0 0 14px rgba(255, 215, 0, 0.32),
+				inset 0 0 8px rgba(255, 215, 0, 0.18);
+	}
+}
+
+/* Optional: subtle icon tint while glowing */
+.menu-item.birthday-glow [class*="z-icon-"] {
+	color: #ffe45c;
+}

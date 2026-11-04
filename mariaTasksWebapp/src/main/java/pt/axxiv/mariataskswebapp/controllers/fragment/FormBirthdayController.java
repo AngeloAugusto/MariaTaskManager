@@ -96,6 +96,8 @@ public class FormBirthdayController extends SelectorComposer<Vlayout> {
 
         new BirthdayDAO().insert(birthday);
 
+        EventQueue<Event> eqSection = EventQueues.lookup(SideBarController.UPDATE_SECTION, EventQueues.DESKTOP, true);
+        eqSection.publish(new Event("onRefresh", null, null));
         EventQueue<Event> eq = EventQueues.lookup(MainContainerController.REDRAW_CONTAINER, EventQueues.DESKTOP, true);
         eq.publish(new Event("onRefresh", null, null));
 
@@ -142,6 +144,9 @@ public class FormBirthdayController extends SelectorComposer<Vlayout> {
 
         ppConfirmDeletionBirthday.close();
         closeNewBirthdayWindow();
+        
+        EventQueue<Event> eqSection = EventQueues.lookup(SideBarController.UPDATE_SECTION, EventQueues.DESKTOP, true);
+        eqSection.publish(new Event("onRefresh", null, null));
     }
 
     @Listen("onClick = #btBirthdayNo")

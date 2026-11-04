@@ -9,6 +9,7 @@ import org.zkoss.zk.ui.select.annotation.Listen;
 import org.zkoss.zk.ui.select.annotation.Wire;
 import org.zkoss.zk.ui.util.Clients;
 import org.zkoss.zul.*;
+import pt.axxiv.mariatasks.connection.dao.BirthdayDAO;
 import pt.axxiv.mariatasks.connection.dao.SectionDAO;
 import pt.axxiv.mariatasks.connection.dao.TaskDAO;
 import pt.axxiv.mariatasks.connection.dao.UserDAO;
@@ -194,6 +195,16 @@ public class SideBarController extends SelectorComposer<Div> {
             if(showSectionTitle) {
                 bt.setSclass("menu-item open" + (viewModel.getSelectedSection().equals(section) ? " selected" : ""));
                 bt.setLabel(section.getTitle());
+            }
+
+
+            if(section.getType().equals(SectionType.BIRTHDAYS)) {
+                boolean hasBirthdayToday = new BirthdayDAO().hasBirthdayToday(section.getId());
+
+                if (hasBirthdayToday) {
+                    String sclass = bt.getSclass();
+                    bt.setSclass(sclass == null || sclass.isBlank() ? "birthday-glow" : sclass + " birthday-glow");
+                }
             }
 
             bt.addEventListener("onClick", e ->{
