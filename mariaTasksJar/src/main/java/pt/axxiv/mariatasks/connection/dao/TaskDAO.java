@@ -21,11 +21,7 @@ import static com.mongodb.client.model.Filters.lt;
 import java.time.LocalDate;
 import java.time.ZoneId;
 import java.time.ZoneOffset;
-import java.util.ArrayList;
-import java.util.Calendar;
-import java.util.Collections;
-import java.util.Date;
-import java.util.List;
+import java.util.*;
 
 public class TaskDAO {
 	private final MongoCollection<Document> collection;
@@ -233,30 +229,15 @@ public class TaskDAO {
     public List<Task> findAllOpenByUserAndSection(Section section, ObjectId userId) {
         List<Task> tasks = new ArrayList<>();
 
-        LocalDate today = LocalDate.now();
-
         for (Document doc : collection.find(and(eq(TaskFields.CLOSE_DATE, null), eq(TaskFields.OWNER, userId)))) {
             Task task = createFromDocument(doc);
 
-            boolean include = false;
-
-            if (task.getStartDate() == null) {
-                include = true;
-            } else {
-                LocalDate start = task.getStartDate()
-                        .toInstant()
-                        .atZone(ZoneId.systemDefault())
-                        .toLocalDate();
-
-                include = !start.isAfter(today);
-            }
-
-            if (include && task.getSection().equals(section.getId())) {
+            if (task.getSection().equals(section.getId())) {
                 tasks.add(task);
             }
         }
 
-        Collections.sort(tasks, Collections.reverseOrder());
+		tasks.sort(Comparator.comparing(Task::getStartDate, Comparator.nullsLast(Comparator.naturalOrder())));
         return tasks;
     }
 
