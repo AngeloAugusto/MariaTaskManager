@@ -229,7 +229,7 @@
 	display: flex;
 	flex-direction: column;
 	gap: 10px;
-	overflow: hidden;
+	overflow: auto;
 	transition: width 0.3s ease; /* smooth like sidebar */
 	box-sizing: border-box;
 	opacity: 0;
