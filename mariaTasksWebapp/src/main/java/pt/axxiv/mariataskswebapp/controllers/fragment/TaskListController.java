@@ -8,6 +8,7 @@ import org.zkoss.zk.ui.select.SelectorComposer;
 import org.zkoss.zk.ui.select.annotation.Listen;
 import org.zkoss.zk.ui.select.annotation.Wire;
 import org.zkoss.zul.Button;
+import org.zkoss.zul.Div;
 import org.zkoss.zul.Label;
 import org.zkoss.zul.Vlayout;
 import pt.axxiv.mariatasks.connection.dao.TaskDAO;
@@ -20,7 +21,7 @@ public class TaskListController extends SelectorComposer<Vlayout> {
     @Wire Button btEditTitleSection;
     @Wire Button btDeleteSection;
     @Wire Button btCreateTask;
-    @Wire Vlayout taskList;
+    @Wire Div taskList;
 
     private Vlayout taskListContainer;
     private AppViewModel viewModel;

@@ -21,7 +21,7 @@ import java.util.List;
 
 public class TaskListRenderer {
 
-    public static void generateTaskList(Vlayout taskSection, AppViewModel viewModel, List<Task> tasks, boolean isToday) {
+    public static void generateTaskList(Div taskSection, AppViewModel viewModel, List<Task> tasks, boolean isToday) {
         while (taskSection.getFirstChild() != null)
             taskSection.removeChild(taskSection.getFirstChild());
 

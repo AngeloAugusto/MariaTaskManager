@@ -1,5 +1,5 @@
 <zk>
-    <vlayout id="birthdayListContainer"  sclass="task-section-border" style="max-height: 64vh; overflow: auto"  apply="pt.axxiv.mariataskswebapp.controllers.fragment.BirthdayContainerController">
+    <vlayout id="birthdayListContainer"  sclass="task-section-border" style="max-height: 64vh;"  apply="pt.axxiv.mariataskswebapp.controllers.fragment.BirthdayContainerController">
         <hlayout sclass="task-header">
             <hlayout spacing="7px" sclass="z-valign-middle">
                 <label id="lbSectionTitle" sclass="section-title"/>
@@ -8,6 +8,6 @@
             </hlayout>
             <button id="btCreateBirthDay" sclass="add-btn" iconSclass="z-icon-plus"/>
         </hlayout>
-        <div id="birthdayList" hflex="1" sclass="birthday-list"/>
+        <div id="birthdayList" hflex="1" vflex="1" sclass="birthday-list"/>
     </vlayout>
 </zk>

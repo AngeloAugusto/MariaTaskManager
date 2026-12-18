@@ -1,5 +1,5 @@
 <zk>
-    <vlayout id="taskListContainer" sclass="task-section-border" style="max-height: 64vh; overflow: auto" apply="pt.axxiv.mariataskswebapp.controllers.fragment.TaskListController">
+    <vlayout id="taskListContainer" sclass="task-section-border" style="max-height: 64vh; overflow:hidden; min-height: 100px;" apply="pt.axxiv.mariataskswebapp.controllers.fragment.TaskListController">
         <hlayout sclass="task-header">
             <hlayout spacing="7px" sclass="z-valign-middle">
                 <label id="lbSectionTitle" sclass="section-title"/>
@@ -8,6 +8,6 @@
             </hlayout>
             <button id="btCreateTask" sclass="add-btn" iconSclass="z-icon-plus"/>
         </hlayout>
-        <vlayout id="taskList" sclass="task-list"/>
+        <div id="taskList" sclass="task-list" vflex="1"/>
     </vlayout>
 </zk>

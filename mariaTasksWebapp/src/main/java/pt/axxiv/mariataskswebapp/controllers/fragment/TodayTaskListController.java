@@ -20,7 +20,7 @@ import java.util.List;
 
 public class TodayTaskListController  extends SelectorComposer<Vlayout> {
     @Wire private Button btCollapseToday;
-    @Wire private Vlayout todayTaskList;
+    @Wire private Div todayTaskList;
 
     private Vlayout todayTaskSection;
 
@@ -53,8 +53,10 @@ public class TodayTaskListController  extends SelectorComposer<Vlayout> {
         boolean isDown = btCollapseToday.getIconSclass().contains("down");
         if (isDown) {
             btCollapseToday.setIconSclass("z-icon-chevron-up");
+            todayTaskSection.setStyle("max-height: 30vh; min-height: 85px;");
         } else {
             btCollapseToday.setIconSclass("z-icon-chevron-down");
+            todayTaskSection.setStyle("max-height: 10vh; min-height: 85px;");
         }
     }
 }

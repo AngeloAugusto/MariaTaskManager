@@ -1,11 +1,11 @@
 <zk>
-    <vlayout id="todayTaskSection" sclass="task-section-border" style="max-height: 30vh; overflow: auto" apply="pt.axxiv.mariataskswebapp.controllers.fragment.TodayTaskListController">
+    <vlayout id="todayTaskSection" sclass="task-section-border" style="max-height: 30vh; min-height: 85px;" apply="pt.axxiv.mariataskswebapp.controllers.fragment.TodayTaskListController">
         <hlayout sclass="task-header">
             <hlayout spacing="7px" sclass="z-valign-middle">
                 <label value="Today" sclass="section-title"/>
             </hlayout>
             <button id="btCollapseToday" sclass="add-btn" iconSclass="z-icon-chevron-up"/>
         </hlayout>
-        <vlayout id="todayTaskList" sclass="task-list"/>
+        <div id="todayTaskList" sclass="task-list" vflex="1"/>
     </vlayout>
 </zk>
