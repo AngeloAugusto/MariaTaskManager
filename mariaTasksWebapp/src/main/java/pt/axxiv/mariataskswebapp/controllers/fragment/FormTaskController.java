@@ -477,6 +477,7 @@ public class FormTaskController extends SelectorComposer<Vlayout> {
             cbSection.setVisible(true);
             List<Section> tempSec = viewModel.getUserSections();
             Section taskSection = tempSec.stream().filter(e -> e.getId().equals(viewModel.getEditingTask().getSection())).toList().getFirst();
+            tempSec = tempSec.stream().filter(s -> s.getType().equals(taskSection.getType())).toList();
             ListModelList<Section> sectionModelList = new ListModelList<Section>(tempSec);
             cbSection.setModel(sectionModelList);
             sectionModelList.addToSelection(taskSection);
