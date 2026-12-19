@@ -281,6 +281,12 @@ public class SideBarController extends SelectorComposer<Div> {
         Executions.sendRedirect("/login.zul");
     }
 
+    @Listen("onClick = #btConfigs")
+    public void onClickbtConfigs(Event e) {
+        Window popup = (Window) Executions.createComponents("/userConfigWindow.zul", null, null);
+        popup.doModal();
+    }
+
     public void editSelectedSection(Button editButton){
         ppAddSection.open(editButton, "after_start");
         editSectionTitle=true;

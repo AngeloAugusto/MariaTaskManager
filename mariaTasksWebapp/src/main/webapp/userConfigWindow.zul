@@ -1,0 +1,23 @@
+<window id="userConfigWindow" title="User configs" mode="modal" visible="false"
+        border="normal" width="420px" sclass="dark-popup"
+        closable="true" maximizable="false" minimizable="false"
+        apply="pt.axxiv.mariataskswebapp.controllers.UserConfigController">
+
+    <vbox spacing="12px" sclass="popup-body" hflex="1">
+
+        <vbox spacing="4px" hflex="1">
+            <label value="TheGamesDB API key" sclass="popup-label"/>
+            <textbox id="txGameAPI" sclass="popup-textbox" placeholder="..." hflex="1"/>
+        </vbox>
+
+        <vbox spacing="4px" hflex="1">
+            <label value="ISBNdb API key" sclass="popup-label"/>
+            <textbox id="txBookAPI" sclass="popup-textbox" placeholder="..." hflex="1"/>
+        </vbox>
+
+        <hbox hflex="1" pack="end" spacing="8px">
+            <button id="btnSave" iconSclass="z-icon-check" sclass="popup-btn popup-btn-primary"/>
+        </hbox>
+
+    </vbox>
+</window>

@@ -29,6 +29,7 @@
         </popup>
 
         <popup id="ppProfile" sclass="add-section">
+            <button id="btConfigs" width="100%" height="32px" sclass="logout-btn" iconSclass="z-icon-gear" style="margin-bottom: 10px"/>
             <button id="btLogout" label="Logout" sclass="logout-btn" />
         </popup>
     </div>

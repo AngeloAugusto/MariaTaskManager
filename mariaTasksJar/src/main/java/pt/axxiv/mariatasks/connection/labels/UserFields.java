@@ -10,4 +10,6 @@ public class UserFields {
 	public static final String REMEMBER_TOKEN = "rememberToken";
 	public static final String BEARER_TOKEN = "bearerToken";
 	public static final String BEARER_TOKEN_EXPIRY = "bearerTokenExpiry";
+	public static final String GAMES_API = "gamesAPI";
+	public static final String BOOKS_API = "booksAPI";
 }

@@ -15,6 +15,8 @@ public class User implements Comparable<User> {
 	private String rememberToken;
 	private String bearerToken;
 	private Date bearerTokenExpiry;
+	private String bookAPI;
+	private String gamesAPI;
 	
 	public User(){}
 
@@ -81,8 +83,24 @@ public class User implements Comparable<User> {
     public void setBearerTokenExpiry(Date bearerTokenExpiry) {
         this.bearerTokenExpiry = bearerTokenExpiry;
     }
-    
-    // Helper method to check if token is expired
+
+	public String getBookAPI() {
+		return bookAPI;
+	}
+
+	public void setBookAPI(String bookAPI) {
+		this.bookAPI = bookAPI;
+	}
+
+	public String getGamesAPI() {
+		return gamesAPI;
+	}
+
+	public void setGamesAPI(String gamesAPI) {
+		this.gamesAPI = gamesAPI;
+	}
+
+	// Helper method to check if token is expired
     public boolean isBearerTokenExpired() {
         if (bearerTokenExpiry == null) {
             return true;

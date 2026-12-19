@@ -45,7 +45,9 @@ public class UserDAO {
 	    user.setUsername(doc.getString(UserFields.USERNAME));
 	    user.setPassword(doc.getString(UserFields.PASSWORD));
 	    user.setBearerToken(doc.getString(UserFields.BEARER_TOKEN));
-	    user.setBearerTokenExpiry(doc.getDate(UserFields.BEARER_TOKEN_EXPIRY));
+		user.setBearerTokenExpiry(doc.getDate(UserFields.BEARER_TOKEN_EXPIRY));
+		user.setBookAPI(doc.getString(UserFields.BOOKS_API));
+		user.setGamesAPI(doc.getString(UserFields.GAMES_API));
 	    
 	    return user;
 	}
